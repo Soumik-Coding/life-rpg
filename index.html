@@ -8,130 +8,132 @@
 </head>
 <body>
 
-<div id="levelUpPopup" class="levelup-popup">
+<div id="levelUpPopup" class="levelup-popup" role="status" aria-live="polite">
     <h2>⚔️ LEVEL UP!</h2>
     <p id="levelUpText">You reached Level 2</p>
 </div>
 
-<div id="sidebar" class="sidebar">
-    <button id="closeSidebar" class="close-btn">✖</button>
-    <img src="profile.jpg" class="profile-img">
+<aside id="sidebar" class="sidebar" aria-label="Main Navigation">
+    <button type="button" id="closeSidebar" class="close-btn" aria-label="Close sidebar">✖</button>
+    <img src="profile.jpg" alt="Soumik avatar" class="profile-img">
     <h3>SOUMIK</h3>
     <div class="sidebar-rank" id="sidebar-rank">FRESH RECRUIT</div>
     <span class="sidebar-lvl" id="sidebar-lvl">LVL 1</span>
-    <ul>
-        <li data-page="dashboard">🏠 Dashboard</li>
-        <li data-page="profile">👤 Profile</li>
-        <li data-page="achievements">🏆 Achievements</li>
-        <li data-page="boss">👹 Boss Battle</li>
-        <li data-page="stats">📊 Stats</li>
-        <li data-page="shop">🛒 XP Shop</li>
-        <li data-page="notifications">🔔 Notifications</li>
-        <li data-page="projects">📁 Projects</li>
-        <li data-page="training">⚔️ Training</li>
-        <li data-page="settings">⚙️ Settings</li>
-        <li data-page="logout">🚪 Logout</li>
+    <ul class="nav-list">
+        <li><button type="button" class="nav-link" data-page="dashboard">🏠 Dashboard</button></li>
+        <li><button type="button" class="nav-link" data-page="profile">👤 Profile</button></li>
+        <li><button type="button" class="nav-link" data-page="achievements">🏆 Achievements</button></li>
+        <li><button type="button" class="nav-link" data-page="boss">👹 Boss Battle</button></li>
+        <li><button type="button" class="nav-link" data-page="stats">📊 Stats</button></li>
+        <li><button type="button" class="nav-link" data-page="shop">🛒 XP Shop</button></li>
+        <li><button type="button" class="nav-link" data-page="notifications">🔔 Notifications</button></li>
+        <li><button type="button" class="nav-link" data-page="projects">📁 Projects</button></li>
+        <li><button type="button" class="nav-link" data-page="training">⚔️ Training</button></li>
+        <li><button type="button" class="nav-link" data-page="settings">⚙️ Settings</button></li>
+        <li><button type="button" class="nav-link" data-page="logout">🚪 Logout</button></li>
     </ul>
-</div>
+</aside>
 
 <div id="overlay"></div>
-<button id="menuBtn" class="menu-btn">☰</button>
+<button type="button" id="menuBtn" class="menu-btn" aria-label="Open sidebar">☰</button>
 
-<div class="page" id="page-dashboard">
-    <h1 class="title">⚔ SOUMIK LIFE RPG</h1>
-    <div class="xp-section">
-        <p>LEVEL: <span id="level">1</span></p>
-        <div class="xp-bar"><div id="xp-fill"></div></div>
-        <p>XP: <span id="xp">0</span> / 100</p>
-    </div>
-    <div class="task-buttons">
-        <button class="task" data-xp="5">🧘 Morning Walk +5 XP</button>
-        <button class="task" data-xp="15">📚 Calisthenics +15 XP</button>
-        <button class="task" data-xp="20">🥋 Taekwondo +20 XP</button>
-        <button class="task" data-xp="25">💪 Coding +25 XP</button>
-        <button class="task" data-xp="10">🏃 Excel +10 XP</button>
-        <button class="task" data-xp="5">🏃 Running +5 XP</button>
-        <button class="task" data-xp="10">🚴 Cycling +10 XP</button>
-        <button class="task" data-xp="10">🚶 15K Steps +10 XP</button>
-    </div>
-    <div id="toast-container" class="toast-container"></div>
-</div>
-
-<div class="page" id="page-profile" style="display:none">
-    <h1 class="title">👤 HERO PROFILE</h1>
-    <div id="profile-container" class="profile-container"></div>
-</div>
-
-<div class="page" id="page-achievements" style="display:none">
-    <h1 class="title">🏆 ACHIEVEMENTS</h1>
-    <div id="achievements-grid" class="achievements-grid"></div>
-</div>
-
-<div class="page" id="page-notifications" style="display:none">
-    <h1 class="title">🔔 NOTIFICATIONS</h1>
-    <p style="color:#444;letter-spacing:1px;font-size:13px;">No new notifications yet.</p>
-</div>
-
-<div class="page" id="page-projects" style="display:none">
-    <h1 class="title">📁 PROJECTS</h1>
-    <p style="color:#444;letter-spacing:1px;font-size:13px;">Your projects will show here.</p>
-</div>
-
-<div class="page" id="page-training" style="display:none">
-    <h1 class="title">⚔️ TRAINING</h1>
-    <p style="color:#444;letter-spacing:1px;font-size:13px;">Your training log will show here.</p>
-</div>
-
-<div class="page" id="page-settings" style="display:none">
-    <h1 class="title">⚙️ SETTINGS</h1>
-    <button onclick="toggleTheme()" style="background:var(--panel);border:1px solid var(--border);color:var(--gold);font-family:'Orbitron',monospace;font-size:11px;letter-spacing:2px;padding:12px 20px;border-radius:10px;cursor:pointer;margin-top:0;">🌙 TOGGLE THEME</button>
-</div>
-
-<div class="page" id="page-stats" style="display:none">
-    <h1 class="title">📊 YOUR GRIND</h1>
-    <div class="stats-tabs">
-        <button class="stats-tab active-tab" onclick="switchTab('week')">7 DAYS</button>
-        <button class="stats-tab" onclick="switchTab('month')">30 DAYS</button>
-        <button class="stats-tab" onclick="switchTab('year')">12 MONTHS</button>
-    </div>
-    <div class="chart-container">
-        <canvas id="xpChart"></canvas>
-    </div>
-    <div class="stats-summary" id="stats-summary"></div>
-</div>
-
-<div class="page" id="page-shop" style="display:none">
-    <h1 class="title">🛒 XP SHOP</h1>
-    <div class="shop-xp-display">
-        💰 WALLET: <span id="shop-xp-count">0</span> XP
-    </div>
-    <div id="shop-grid" class="shop-grid"></div>
-</div>
-
-<div class="page" id="page-boss" style="display:none">
-    <h1 class="title">👹 BOSS BATTLE</h1>
-    <div id="boss-container" class="boss-container">
-        <div id="boss-card" class="boss-card">
-            <div id="boss-emoji" class="boss-emoji">👹</div>
-            <div id="boss-name" class="boss-name">NO ACTIVE BOSS</div>
-            <div id="boss-desc" class="boss-desc">Select a boss below to begin</div>
-            <div class="boss-hp-label">
-                <span>HP</span>
-                <span id="boss-hp-text">— / —</span>
-            </div>
-            <div class="boss-hp-track">
-                <div id="boss-hp-bar" class="boss-hp-bar"></div>
-            </div>
-            <div id="boss-reward" class="boss-reward">🏆 REWARD: — XP</div>
+<main>
+    <section class="page" id="page-dashboard">
+        <h1 class="title">⚔ SOUMIK LIFE RPG</h1>
+        <div class="xp-section">
+            <p>LEVEL: <span id="level">1</span></p>
+            <div class="xp-bar"><div id="xp-fill"></div></div>
+            <p>XP: <span id="xp">0</span> / 100</p>
         </div>
-        <div id="boss-status" class="boss-status"></div>
-        <h3 class="boss-select-title">— CHOOSE YOUR ENEMY —</h3>
-        <div id="boss-list" class="boss-list"></div>
-    </div>
-</div>
+        <div class="task-buttons">
+            <button type="button" class="task" data-xp="5">🧘 Morning Walk +5 XP</button>
+            <button type="button" class="task" data-xp="15">📚 Calisthenics +15 XP</button>
+            <button type="button" class="task" data-xp="20">🥋 Taekwondo +20 XP</button>
+            <button type="button" class="task" data-xp="25">💪 Coding +25 XP</button>
+            <button type="button" class="task" data-xp="10">🏃 Excel +10 XP</button>
+            <button type="button" class="task" data-xp="5">🏃 Running +5 XP</button>
+            <button type="button" class="task" data-xp="10">🚴 Cycling +10 XP</button>
+            <button type="button" class="task" data-xp="10">🚶 15K Steps +10 XP</button>
+        </div>
+        <div id="toast-container" class="toast-container" aria-live="polite"></div>
+    </section>
 
-<audio id="xpSound" src="xp.mp3"></audio>
-<audio id="levelSound" src="levelup.mp3"></audio>
+    <section class="page" id="page-profile" style="display:none">
+        <h1 class="title">👤 HERO PROFILE</h1>
+        <div id="profile-container" class="profile-container"></div>
+    </section>
+
+    <section class="page" id="page-achievements" style="display:none">
+        <h1 class="title">🏆 ACHIEVEMENTS</h1>
+        <div id="achievements-grid" class="achievements-grid"></div>
+    </section>
+
+    <section class="page" id="page-notifications" style="display:none">
+        <h1 class="title">🔔 NOTIFICATIONS</h1>
+        <p class="empty-note">No new notifications yet.</p>
+    </section>
+
+    <section class="page" id="page-projects" style="display:none">
+        <h1 class="title">📁 PROJECTS</h1>
+        <p class="empty-note">Your projects will show here.</p>
+    </section>
+
+    <section class="page" id="page-training" style="display:none">
+        <h1 class="title">⚔️ TRAINING</h1>
+        <p class="empty-note">Your training log will show here.</p>
+    </section>
+
+    <section class="page" id="page-settings" style="display:none">
+        <h1 class="title">⚙️ SETTINGS</h1>
+        <button type="button" id="themeToggleBtn" class="action-btn">🌙 TOGGLE THEME</button>
+    </section>
+
+    <section class="page" id="page-stats" style="display:none">
+        <h1 class="title">📊 YOUR GRIND</h1>
+        <div class="stats-tabs">
+            <button type="button" class="stats-tab active-tab" data-tab="week">7 DAYS</button>
+            <button type="button" class="stats-tab" data-tab="month">30 DAYS</button>
+            <button type="button" class="stats-tab" data-tab="year">12 MONTHS</button>
+        </div>
+        <div class="chart-container">
+            <canvas id="xpChart"></canvas>
+        </div>
+        <div class="stats-summary" id="stats-summary"></div>
+    </section>
+
+    <section class="page" id="page-shop" style="display:none">
+        <h1 class="title">🛒 XP SHOP</h1>
+        <div class="shop-xp-display">
+            💰 WALLET: <span id="shop-xp-count">0</span> XP
+        </div>
+        <div id="shop-grid" class="shop-grid"></div>
+    </section>
+
+    <section class="page" id="page-boss" style="display:none">
+        <h1 class="title">👹 BOSS BATTLE</h1>
+        <div id="boss-container" class="boss-container">
+            <div id="boss-card" class="boss-card">
+                <div id="boss-emoji" class="boss-emoji">👹</div>
+                <div id="boss-name" class="boss-name">NO ACTIVE BOSS</div>
+                <div id="boss-desc" class="boss-desc">Select a boss below to begin</div>
+                <div class="boss-hp-label">
+                    <span>HP</span>
+                    <span id="boss-hp-text">— / —</span>
+                </div>
+                <div class="boss-hp-track">
+                    <div id="boss-hp-bar" class="boss-hp-bar"></div>
+                </div>
+                <div id="boss-reward" class="boss-reward">🏆 REWARD: — XP</div>
+            </div>
+            <div id="boss-status" class="boss-status"></div>
+            <h3 class="boss-select-title">— CHOOSE YOUR ENEMY —</h3>
+            <div id="boss-list" class="boss-list"></div>
+        </div>
+    </section>
+</main>
+
+<audio id="xpSound" src="xp.mp3" preload="none"></audio>
+<audio id="levelSound" src="levelup.mp3" preload="none"></audio>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="script.js"></script>
 </body>
