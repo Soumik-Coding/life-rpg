@@ -15,7 +15,7 @@
 
 <aside id="sidebar" class="sidebar" aria-label="Main Navigation">
     <button type="button" id="closeSidebar" class="close-btn" aria-label="Close sidebar">✖</button>
-    <img src="profile.jpg" alt="Soumik avatar" class="profile-img">
+    <img src="profile.jpg" alt="Soumik avatar" class="profile-img" onerror="this.style.display='none'">
     <h3>SOUMIK</h3>
     <div class="sidebar-rank" id="sidebar-rank">FRESH RECRUIT</div>
     <span class="sidebar-lvl" id="sidebar-lvl">LVL 1</span>
@@ -45,16 +45,31 @@
             <div class="xp-bar"><div id="xp-fill"></div></div>
             <p>XP: <span id="xp">0</span> / 100</p>
         </div>
-        <div class="task-buttons">
-            <button type="button" class="task" data-xp="5">🧘 Morning Walk +5 XP</button>
-            <button type="button" class="task" data-xp="15">📚 Calisthenics +15 XP</button>
-            <button type="button" class="task" data-xp="20">🥋 Taekwondo +20 XP</button>
-            <button type="button" class="task" data-xp="25">💪 Coding +25 XP</button>
-            <button type="button" class="task" data-xp="10">🏃 Excel +10 XP</button>
-            <button type="button" class="task" data-xp="5">🏃 Running +5 XP</button>
-            <button type="button" class="task" data-xp="10">🚴 Cycling +10 XP</button>
-            <button type="button" class="task" data-xp="10">🚶 15K Steps +10 XP</button>
-        </div>
+
+        <form id="customTaskForm" class="custom-task-form">
+            <input
+                type="text"
+                id="taskNameInput"
+                class="task-input"
+                placeholder="New task name (e.g., Read 15 pages)"
+                maxlength="50"
+                required
+            >
+            <input
+                type="number"
+                id="taskXpInput"
+                class="task-input task-xp-input"
+                placeholder="XP"
+                min="1"
+                max="500"
+                value="15"
+                required
+            >
+            <button type="submit" id="saveTaskBtn" class="action-btn">+ ADD TASK</button>
+            <button type="button" id="cancelEditBtn" class="action-btn secondary-btn" style="display:none">CANCEL</button>
+        </form>
+
+        <div id="taskButtons" class="task-buttons"></div>
         <div id="toast-container" class="toast-container" aria-live="polite"></div>
     </section>
 
@@ -85,7 +100,10 @@
 
     <section class="page" id="page-settings" style="display:none">
         <h1 class="title">⚙️ SETTINGS</h1>
-        <button type="button" id="themeToggleBtn" class="action-btn">🌙 TOGGLE THEME</button>
+        <div class="settings-actions">
+            <button type="button" id="themeToggleBtn" class="action-btn">🌙 TOGGLE THEME</button>
+            <button type="button" id="resetTasksBtn" class="action-btn secondary-btn">↺ RESET DEFAULT TASKS</button>
+        </div>
     </section>
 
     <section class="page" id="page-stats" style="display:none">
