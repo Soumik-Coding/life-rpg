@@ -1,862 +1,787 @@
-@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Orbitron:wght@400;700;900&display=swap');
-
-:root {
-    --gold: #FFD300;
-    --red: #FF3131;
-    --green: #39FF14;
-    --blue: #00BFFF;
-    --dark: #07070f;
-    --panel: #0d0d1a;
-    --panel2: #12122a;
-    --border: rgba(255, 255, 255, 0.08);
-    --bg: #07070f;
-    --text: #eeeeee;
-    --muted: #777788;
-    --sidebar-bg: linear-gradient(180deg, #09091f 0%, #07070f 100%);
-}
-
-[data-theme="light"] {
-    --dark: #f4f5f9;
-    --panel: #ffffff;
-    --panel2: #eef0f6;
-    --border: rgba(15, 20, 35, 0.12);
-    --bg: #f4f5f9;
-    --text: #141622;
-    --muted: #5a6075;
-    --sidebar-bg: linear-gradient(180deg, #ffffff 0%, #f0f2f8 100%);
-}
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Rajdhani', sans-serif;
-    min-height: 100vh;
-    overflow-x: hidden;
-    transition: background-color 0.25s ease, color 0.25s ease;
-}
-
-body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background:
-        radial-gradient(ellipse 70% 50% at 80% 10%, rgba(120, 45, 210, 0.14) 0%, transparent 60%),
-        radial-gradient(ellipse 50% 40% at 10% 90%, rgba(0, 191, 255, 0.08) 0%, transparent 50%);
-    pointer-events: none;
-    z-index: 0;
-}
-
-body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image:
-        linear-gradient(rgba(255, 211, 0, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 211, 0, 0.02) 1px, transparent 1px);
-    background-size: 40px 40px;
-    pointer-events: none;
-    z-index: 0;
-}
-
-/* ── SIDEBAR ── */
-.sidebar {
-    position: fixed;
-    left: -260px;
-    top: 0;
-    width: 240px;
-    height: 100vh;
-    background: var(--sidebar-bg);
-    border-right: 1px solid var(--border);
-    z-index: 1000;
-    transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    overflow-y: auto;
-    overflow-x: hidden;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 4px 0 40px rgba(0, 0, 0, 0.45);
-}
-
-.sidebar.open {
-    left: 0;
-}
-
-.profile-img {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    border: 2px solid var(--gold);
-    object-fit: cover;
-    display: block;
-    margin: 24px auto 10px;
-    box-shadow: 0 0 16px rgba(255, 211, 0, 0.3);
-}
-
-.sidebar h3 {
-    text-align: center;
-    font-family: 'Orbitron', monospace;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--gold);
-    letter-spacing: 3px;
-    margin-bottom: 4px;
-}
-
-.sidebar-rank {
-    text-align: center;
-    font-size: 10px;
-    color: var(--muted);
-    letter-spacing: 2px;
-    margin-bottom: 6px;
-}
-
-.sidebar-lvl {
-    display: block;
-    width: fit-content;
-    margin: 0 auto 20px;
-    background: var(--gold);
-    color: #000;
-    font-family: 'Orbitron', monospace;
-    font-size: 9px;
-    font-weight: 900;
-    padding: 3px 12px;
-    border-radius: 10px;
-    letter-spacing: 2px;
-}
-
-.nav-list {
-    list-style: none;
-    padding-top: 8px;
-    border-top: 1px solid var(--border);
-    flex: 1;
-}
-
-.nav-link {
-    width: 100%;
-    background: transparent;
-    border: none;
-    border-left: 2px solid transparent;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 20px;
-    font-family: 'Rajdhani', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--muted);
-    cursor: pointer;
-    transition: all 0.2s ease;
-    letter-spacing: 1px;
-    text-align: left;
-}
-
-.nav-link:hover {
-    color: var(--text);
-    background: rgba(255, 211, 0, 0.05);
-}
-
-.nav-link.active {
-    color: var(--gold);
-    border-left-color: var(--gold);
-    background: rgba(255, 211, 0, 0.08);
-}
-
-/* ── OVERLAY & BUTTONS ── */
-#overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.65);
-    z-index: 900;
-}
-
-#overlay.open {
-    display: block;
-}
-
-.menu-btn {
-    position: fixed;
-    left: 16px;
-    top: 16px;
-    font-size: 20px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    color: var(--gold);
-    cursor: pointer;
-    z-index: 1100;
-    width: 42px;
-    height: 42px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s ease;
-}
-
-.menu-btn:hover {
-    border-color: var(--gold);
-    box-shadow: 0 0 12px rgba(255, 211, 0, 0.2);
-}
-
-.close-btn {
-    position: absolute;
-    right: 12px;
-    top: 12px;
-    background: none;
-    border: none;
-    color: var(--red);
-    font-size: 18px;
-    cursor: pointer;
-    padding: 4px;
-    transition: all 0.2s ease;
-    border-radius: 4px;
-}
-
-.close-btn:hover {
-    color: var(--text);
-    transform: scale(1.1);
-}
-
-/* ── PAGES & SHARED CONTROLS ── */
-.page {
-    position: relative;
-    z-index: 1;
-    padding: 80px 24px 48px;
-    min-height: 100vh;
-    max-width: 860px;
-    margin: 0 auto;
-    text-align: center;
-}
-
-.title {
-    font-family: 'Orbitron', monospace;
-    font-size: 20px;
-    font-weight: 900;
-    color: var(--gold);
-    text-shadow: 0 0 20px rgba(255, 211, 0, 0.35);
-    letter-spacing: 3px;
-    margin-bottom: 24px;
-}
-
-.empty-note {
-    color: var(--muted);
-    letter-spacing: 1px;
-    font-size: 14px;
-}
-
-.action-btn {
-    background: var(--panel2);
-    border: 1px solid var(--border);
-    color: var(--gold);
-    font-family: 'Orbitron', monospace;
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    padding: 11px 18px;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.action-btn:hover {
-    border-color: var(--gold);
-    background: var(--panel);
-}
-
-.secondary-btn {
-    color: var(--muted);
-}
-
-.settings-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    justify-content: center;
-}
-
-/* ── XP SECTION ── */
-.xp-section {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px 24px;
-    margin-bottom: 20px;
-    text-align: left;
-}
-
-.xp-section p {
-    font-family: 'Orbitron', monospace;
-    font-size: 11px;
-    color: var(--muted);
-    letter-spacing: 2px;
-    margin-bottom: 8px;
-}
-
-.xp-section p span {
-    color: var(--gold);
-    font-size: 22px;
-    font-weight: 900;
-}
-
-.xp-bar {
-    width: 100%;
-    height: 8px;
-    background: var(--panel2);
-    border-radius: 10px;
-    overflow: hidden;
-    margin-bottom: 12px;
-}
-
-#xp-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, var(--gold), #ff9900);
-    transition: width 0.3s ease;
-}
-
-/* ── CUSTOM TASKS ── */
-.custom-task-form {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    justify-content: center;
-    margin-bottom: 20px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    padding: 14px;
-    border-radius: 12px;
-}
-
-.task-input {
-    background: var(--panel2);
-    border: 1px solid var(--border);
-    color: var(--text);
-    font-family: 'Rajdhani', sans-serif;
-    font-size: 15px;
-    font-weight: 600;
-    padding: 10px 14px;
-    border-radius: 8px;
-    outline: none;
-    flex: 1 1 200px;
-}
-
-.task-input:focus {
-    border-color: var(--gold);
-}
-
-.task-xp-input {
-    flex: 0 1 90px;
-    text-align: center;
-}
-
-.task-buttons {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 12px;
-}
-
-.task-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    transition: all 0.2s ease;
-}
+const RANKS = [
+    { minLevel: 50, title: "LEGENDARY WARRIOR" },
+    { minLevel: 30, title: "ELITE CHAMPION" },
+    { minLevel: 20, title: "BATTLE HARDENED" },
+    { minLevel: 15, title: "VETERAN FIGHTER" },
+    { minLevel: 10, title: "SKILLED WARRIOR" },
+    { minLevel: 7,  title: "RISING FIGHTER" },
+    { minLevel: 5,  title: "APPRENTICE" },
+    { minLevel: 3,  title: "INITIATE" },
+    { minLevel: 1,  title: "FRESH RECRUIT" },
+];
+
+const DEFAULT_TASKS = [
+    { id: "t-walk",      name: "🧘 Morning Walk", nameKey: "walk",      xp: 5,  damage: 10 },
+    { id: "t-cal",       name: "📚 Calisthenics", nameKey: "cal",       xp: 15, damage: 20 },
+    { id: "t-taekwondo", name: "🥋 Taekwondo",    nameKey: "taekwondo", xp: 20, damage: 30 },
+    { id: "t-coding",    name: "💪 Coding",       nameKey: "coding",    xp: 25, damage: 25 },
+    { id: "t-excel",     name: "🏃 Excel",        nameKey: "excel",     xp: 10, damage: 15 },
+    { id: "t-running",   name: "🏃 Running",      nameKey: "running",   xp: 5,  damage: 15 },
+    { id: "t-cycling",   name: "🚴 Cycling",      nameKey: "cycling",   xp: 10, damage: 15 },
+    { id: "t-steps",     name: "🚶 15K Steps",    nameKey: "steps",     xp: 10, damage: 15 },
+];
+
+function getHeroTitle(lvl) {
+    const found = RANKS.find((r) => lvl >= r.minLevel);
+    return found ? found.title : "FRESH RECRUIT";
+}
+
+function safeParseJSON(key, fallback) {
+    try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+function playSound(id) {
+    const audio = document.getElementById(id);
+    if (!audio || typeof audio.play !== "function") return;
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {});
+    }
+}
+
+// ── DAILY RESET & CORE STATE ──────────────────────────
+
+const today = new Date().toDateString();
+const lastDate = localStorage.getItem("lastDate");
+
+if (today !== lastDate) {
+    localStorage.setItem("xp", "0");
+    localStorage.setItem("lastDate", today);
+    localStorage.removeItem("doneTasks");
+}
+
+let xp = Math.max(0, parseInt(localStorage.getItem("xp"), 10) || 0);
+let level = Math.max(1, parseInt(localStorage.getItem("level"), 10) || 1);
+let doneTasks = safeParseJSON("doneTasks", []);
+let unlockedAchievements = safeParseJSON("achievements", []);
+let bossState = safeParseJSON("bossState", null);
+let defeatedBosses = safeParseJSON("defeatedBosses", []);
+let spendableXP = Math.max(0, parseInt(localStorage.getItem("spendableXP"), 10) || 0);
+let purchaseHistory = safeParseJSON("purchaseHistory", []);
+
+const xpDisplay = document.getElementById("xp");
+const levelDisplay = document.getElementById("level");
+const xpFill = document.getElementById("xp-fill");
+
+function awardXP(amount) {
+    const numericXP = Math.max(0, Number(amount) || 0);
+    if (numericXP === 0) return;
+
+    xp += numericXP;
+    spendableXP += numericXP;
+    saveShopState();
+
+    let leveledUp = false;
+    while (xp >= 100) {
+        xp -= 100;
+        level += 1;
+        leveledUp = true;
+    }
+
+    if (leveledUp) {
+        playSound("levelSound");
+        showLevelUp(level);
+    }
+}
+
+function updateUI() {
+    if (xpDisplay) xpDisplay.textContent = xp;
+    if (levelDisplay) levelDisplay.textContent = level;
+    if (xpFill) xpFill.style.width = `${Math.min(Math.max(xp, 0), 100)}%`;
+
+    localStorage.setItem("xp", String(xp));
+    localStorage.setItem("level", String(level));
+
+    const rankEl = document.getElementById("sidebar-rank");
+    const lvlEl = document.getElementById("sidebar-lvl");
+    if (rankEl) rankEl.textContent = getHeroTitle(level);
+    if (lvlEl) lvlEl.textContent = `LVL ${level}`;
 
-.task-card:hover:not(.done) {
-    border-color: var(--gold);
-    background: var(--panel2);
-    transform: translateY(-2px);
-}
-
-.task-card.done {
-    opacity: 0.5;
-}
-
-.task-complete-btn {
-    background: transparent;
-    border: none;
-    color: var(--text);
-    font-family: 'Rajdhani', sans-serif;
-    font-size: 15px;
-    font-weight: 700;
-    text-align: left;
-    cursor: pointer;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-}
-
-.task-complete-btn:disabled {
-    cursor: not-allowed;
-}
-
-.task-xp-tag {
-    font-family: 'Orbitron', monospace;
-    font-size: 10px;
-    color: var(--gold);
-    letter-spacing: 1px;
-}
-
-.task-actions {
-    display: flex;
-    gap: 6px;
-}
-
-.icon-btn {
-    background: var(--panel2);
-    border: 1px solid var(--border);
-    color: var(--text);
-    border-radius: 6px;
-    padding: 6px 8px;
-    font-size: 12px;
-    cursor: pointer;
-    transition: all 0.15s ease;
-}
-
-.icon-btn:hover {
-    border-color: var(--gold);
-}
-
-.icon-btn.delete-btn:hover {
-    border-color: var(--red);
-    color: var(--red);
-}
-
-/* ── ACHIEVEMENTS ── */
-.achievements-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 14px;
-}
-
-.achievement-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px;
-}
-
-.achievement-card.unlocked {
-    border-color: var(--gold);
-}
-
-.achievement-card.locked {
-    opacity: 0.55;
-}
-
-.achievement-icon {
-    font-size: 26px;
-    margin-bottom: 8px;
-}
-
-.achievement-name {
-    font-family: 'Orbitron', monospace;
-    font-size: 12px;
-    color: var(--gold);
-    margin-bottom: 4px;
-}
-
-.achievement-desc {
-    font-size: 13px;
-    color: var(--muted);
-}
-
-/* ── BOSS BATTLE ── */
-.boss-container {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-}
-
-.boss-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 22px;
-}
-
-.boss-emoji {
-    font-size: 40px;
-    margin-bottom: 8px;
-}
-
-.boss-name {
-    font-family: 'Orbitron', monospace;
-    font-size: 16px;
-    color: var(--gold);
-    margin-bottom: 4px;
-}
-
-.boss-desc {
-    font-size: 14px;
-    color: var(--muted);
-    margin-bottom: 14px;
-}
-
-.boss-hp-label {
-    display: flex;
-    justify-content: space-between;
-    font-family: 'Orbitron', monospace;
-    font-size: 11px;
-    color: var(--muted);
-    margin-bottom: 6px;
-}
-
-.boss-hp-track {
-    width: 100%;
-    height: 10px;
-    background: var(--panel2);
-    border-radius: 999px;
-    overflow: hidden;
-    margin-bottom: 12px;
-}
-
-.boss-hp-bar {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, var(--red), #ff7b00);
-    transition: width 0.3s ease;
-}
-
-.boss-reward {
-    font-family: 'Orbitron', monospace;
-    font-size: 12px;
-    color: var(--green);
-}
-
-.boss-status {
-    min-height: 20px;
-    font-family: 'Orbitron', monospace;
-    font-size: 12px;
-    color: var(--gold);
-}
-
-.boss-select-title {
-    font-family: 'Orbitron', monospace;
-    font-size: 12px;
-    color: var(--muted);
-    letter-spacing: 2px;
-}
-
-.boss-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 12px;
-}
-
-.boss-option {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    text-align: left;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.boss-option:hover:not(.defeated):not(.active-boss) {
-    border-color: var(--gold);
-    background: var(--panel2);
-}
-
-.boss-option.active-boss {
-    border-color: var(--blue);
-}
-
-.boss-option.defeated {
-    opacity: 0.5;
-    cursor: default;
-}
-
-.boss-option-emoji {
-    font-size: 24px;
-}
-
-.boss-option-info {
-    flex: 1;
-}
-
-.boss-option-name {
-    font-weight: 700;
-    font-size: 15px;
-}
-
-.boss-option-meta {
-    font-size: 12px;
-    color: var(--muted);
-}
-
-.boss-option-xp {
-    font-family: 'Orbitron', monospace;
-    font-size: 11px;
-    color: var(--gold);
-}
-
-/* ── STATS & PROFILE & SHOP ── */
-.stats-tabs {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 18px;
-}
-
-.stats-tab {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    font-family: 'Orbitron', monospace;
-    font-size: 11px;
-    padding: 8px 14px;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-.stats-tab.active-tab {
-    color: var(--gold);
-    border-color: var(--gold);
-    background: var(--panel2);
-}
-
-.chart-container {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 18px;
-    margin-bottom: 18px;
-}
-
-.stats-summary,
-.profile-stats-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 12px;
-}
-
-.stat-box,
-.profile-stat {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px;
-}
-
-.stat-box-val,
-.profile-stat-val {
-    font-family: 'Orbitron', monospace;
-    font-size: 20px;
-    color: var(--gold);
-    margin-bottom: 4px;
-}
-
-.stat-box-lbl,
-.profile-stat-lbl {
-    font-size: 11px;
-    color: var(--muted);
-    letter-spacing: 1.5px;
-}
-
-.profile-container {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
-.profile-hero-card,
-.profile-recent {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 20px;
-}
-
-.profile-avatar {
-    font-size: 36px;
-    margin-bottom: 6px;
-}
-
-.profile-name {
-    font-family: 'Orbitron', monospace;
-    font-size: 16px;
-    color: var(--gold);
-}
-
-.profile-title {
-    font-size: 13px;
-    color: var(--muted);
-    letter-spacing: 2px;
-    margin-bottom: 8px;
-}
-
-.profile-level-badge {
-    display: inline-block;
-    background: var(--gold);
-    color: #000;
-    font-family: 'Orbitron', monospace;
-    font-size: 10px;
-    font-weight: 900;
-    padding: 3px 10px;
-    border-radius: 999px;
-    margin-bottom: 12px;
-}
-
-.profile-xp-bar-wrap {
-    width: 100%;
-    height: 8px;
-    background: var(--panel2);
-    border-radius: 999px;
-    overflow: hidden;
-    margin-bottom: 6px;
-}
-
-.profile-xp-bar-inner {
-    height: 100%;
-    background: linear-gradient(90deg, var(--gold), #ff9900);
-}
-
-.profile-xp-label,
-.profile-recent-title,
-.profile-empty {
-    font-size: 12px;
-    color: var(--muted);
-}
-
-.profile-recent-title {
-    font-family: 'Orbitron', monospace;
-    letter-spacing: 1.5px;
-    margin-bottom: 10px;
-}
-
-.profile-badge-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-}
-
-.profile-badge {
-    background: var(--panel2);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 6px 12px;
-    font-size: 13px;
-}
-
-.shop-xp-display {
-    font-family: 'Orbitron', monospace;
-    font-size: 14px;
-    color: var(--gold);
-    margin-bottom: 18px;
-}
-
-.shop-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-    gap: 14px;
-}
-
-.shop-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-}
-
-.shop-card.cant-afford {
-    opacity: 0.65;
-}
-
-.shop-icon {
-    font-size: 28px;
-}
-
-.shop-name {
-    font-weight: 700;
-    font-size: 15px;
-}
-
-.shop-cost {
-    font-family: 'Orbitron', monospace;
-    font-size: 12px;
-    color: var(--gold);
-}
-
-.shop-btn {
-    background: var(--panel2);
-    border: 1px solid var(--gold);
-    color: var(--gold);
-    font-family: 'Orbitron', monospace;
-    font-size: 10px;
-    padding: 8px 12px;
-    border-radius: 8px;
-    cursor: pointer;
-    width: 100%;
-}
-
-.shop-btn:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-    border-color: var(--border);
-    color: var(--muted);
-}
-
-.shop-purchased {
-    font-size: 11px;
-    color: var(--green);
-}
-
-/* ── TOAST & LEVEL UP ── */
-.toast-container {
-    position: fixed;
-    right: 20px;
-    bottom: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    z-index: 1200;
-}
-
-.toast {
-    background: var(--panel);
-    border: 1px solid var(--gold);
-    color: var(--text);
-    padding: 10px 16px;
-    border-radius: 8px;
-    font-weight: 600;
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
-}
-
-.levelup-popup {
-    position: fixed;
-    top: 24px;
-    left: 50%;
-    transform: translate(-50%, -160%);
-    background: var(--panel);
-    border: 2px solid var(--gold);
-    padding: 16px 28px;
-    border-radius: 12px;
-    z-index: 1300;
-    text-align: center;
-    transition: transform 0.35s ease;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-}
-
-.levelup-popup.show {
-    transform: translate(-50%, 0);
-}
+    checkAchievements();
+    saveXPHistory();
+}
+
+// ── CUSTOM TASKS ──────────────────────────────────────
+
+function loadTasks() {
+    const saved = safeParseJSON("customTasks", null);
+    if (Array.isArray(saved) && saved.length > 0) return saved;
+    localStorage.setItem("customTasks", JSON.stringify(DEFAULT_TASKS));
+    return DEFAULT_TASKS.map((t) => ({ ...t }));
+}
+
+let tasks = loadTasks();
+let editingTaskId = null;
+
+const taskForm = document.getElementById("customTaskForm");
+const taskNameInput = document.getElementById("taskNameInput");
+const taskXpInput = document.getElementById("taskXpInput");
+const saveTaskBtn = document.getElementById("saveTaskBtn");
+const cancelEditBtn = document.getElementById("cancelEditBtn");
+const taskButtonsContainer = document.getElementById("taskButtons");
+
+function saveTasks() {
+    localStorage.setItem("customTasks", JSON.stringify(tasks));
+}
+
+function resetTaskForm() {
+    editingTaskId = null;
+    if (taskForm) taskForm.reset();
+    if (taskXpInput) taskXpInput.value = "15";
+    if (saveTaskBtn) saveTaskBtn.textContent = "+ ADD TASK";
+    if (cancelEditBtn) cancelEditBtn.style.display = "none";
+}
+
+function startEditTask(taskId) {
+    const target = tasks.find((t) => t.id === taskId);
+    if (!target) return;
+    editingTaskId = target.id;
+    taskNameInput.value = target.name;
+    taskXpInput.value = String(target.xp);
+    saveTaskBtn.textContent = "SAVE EDIT";
+    cancelEditBtn.style.display = "inline-block";
+    taskNameInput.focus();
+}
+
+function deleteTask(taskId) {
+    tasks = tasks.filter((t) => t.id !== taskId);
+    doneTasks = doneTasks.filter((id) => id !== taskId);
+    saveTasks();
+    localStorage.setItem("doneTasks", JSON.stringify(doneTasks));
+    if (editingTaskId === taskId) resetTaskForm();
+    renderTasks();
+    updateUI();
+    showToast("🗑️ Task deleted");
+}
+
+function completeTask(task) {
+    if (doneTasks.includes(task.id)) return;
+    doneTasks.push(task.id);
+    localStorage.setItem("doneTasks", JSON.stringify(doneTasks));
+
+    playSound("xpSound");
+    awardXP(task.xp);
+    dealBossDamage(task);
+    renderTasks();
+    updateUI();
+}
+
+function renderTasks() {
+    if (!taskButtonsContainer) return;
+    taskButtonsContainer.innerHTML = "";
+
+    tasks.forEach((task) => {
+        const isDone = doneTasks.includes(task.id);
+        const card = document.createElement("div");
+        card.className = `task-card${isDone ? " done" : ""}`;
+
+        const completeBtn = document.createElement("button");
+        completeBtn.type = "button";
+        completeBtn.className = "task-complete-btn";
+        completeBtn.disabled = isDone;
+
+        const labelSpan = document.createElement("span");
+        labelSpan.textContent = `${isDone ? "✅ " : ""}${task.name}`;
+
+        const xpSpan = document.createElement("span");
+        xpSpan.className = "task-xp-tag";
+        xpSpan.textContent = `+${task.xp} XP`;
+
+        completeBtn.appendChild(labelSpan);
+        completeBtn.appendChild(xpSpan);
+        completeBtn.addEventListener("click", () => completeTask(task));
+
+        const actions = document.createElement("div");
+        actions.className = "task-actions";
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "icon-btn";
+        editBtn.title = "Edit task";
+        editBtn.textContent = "✏️";
+        editBtn.addEventListener("click", () => startEditTask(task.id));
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "icon-btn delete-btn";
+        delBtn.title = "Delete task";
+        delBtn.textContent = "🗑️";
+        delBtn.addEventListener("click", () => deleteTask(task.id));
+
+        actions.appendChild(editBtn);
+        actions.appendChild(delBtn);
+
+        card.appendChild(completeBtn);
+        card.appendChild(actions);
+        taskButtonsContainer.appendChild(card);
+    });
+}
+
+if (taskForm) {
+    taskForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = taskNameInput.value.trim();
+        const xpVal = Math.max(1, Math.min(500, parseInt(taskXpInput.value, 10) || 10));
+        if (!name) return;
+
+        if (editingTaskId) {
+            tasks = tasks.map((t) =>
+                t.id === editingTaskId
+                    ? { ...t, name, xp: xpVal, damage: Math.max(5, Math.round(xpVal * 0.8)) }
+                    : t
+            );
+            showToast("✏️ Task updated");
+        } else {
+            tasks.push({
+                id: `custom-${Date.now()}`,
+                name,
+                nameKey: "custom",
+                xp: xpVal,
+                damage: Math.max(5, Math.round(xpVal * 0.8)),
+            });
+            showToast(`➕ Added "${name}" (+${xpVal} XP)`);
+        }
+
+        saveTasks();
+        resetTaskForm();
+        renderTasks();
+        updateUI();
+    });
+}
+
+if (cancelEditBtn) {
+    cancelEditBtn.addEventListener("click", resetTaskForm);
+}
+
+const resetTasksBtn = document.getElementById("resetTasksBtn");
+if (resetTasksBtn) {
+    resetTasksBtn.addEventListener("click", () => {
+        if (!window.confirm("Restore default tasks? Your completed task list for today will reset.")) return;
+        tasks = DEFAULT_TASKS.map((t) => ({ ...t }));
+        doneTasks = [];
+        saveTasks();
+        localStorage.setItem("doneTasks", JSON.stringify(doneTasks));
+        resetTaskForm();
+        renderTasks();
+        updateUI();
+        showToast("↺ Default tasks restored");
+    });
+}
+
+// ── ACHIEVEMENTS ──────────────────────────────────────
+
+function hasCompletedKey(key) {
+    return doneTasks.some((id) => {
+        const found = tasks.find((t) => t.id === id);
+        return found && found.nameKey === key;
+    });
+}
+
+const ACHIEVEMENTS = [
+    { id: "first_task",     icon: "⚡",  name: "First Blood",  desc: "Complete your first task",      check: () => doneTasks.length >= 1 },
+    { id: "all_tasks",      icon: "👑",  name: "Grind King",   desc: "Complete all tasks in one day", check: () => tasks.length > 0 && doneTasks.length >= tasks.length },
+    { id: "level2",         icon: "⚔️", name: "Level Up",     desc: "Reach Level 2",                 check: () => level >= 2 },
+    { id: "level5",         icon: "🔥",  name: "On Fire",      desc: "Reach Level 5",                 check: () => level >= 5 },
+    { id: "level10",        icon: "💀",  name: "Unstoppable",  desc: "Reach Level 10",                check: () => level >= 10 },
+    { id: "coding_done",    icon: "💻",  name: "Hacker",       desc: "Complete the Coding task",      check: () => hasCompletedKey("coding") },
+    { id: "taekwondo_done", icon: "🥋",  name: "Warrior",      desc: "Complete Taekwondo",            check: () => hasCompletedKey("taekwondo") },
+    { id: "early_bird",     icon: "🌅",  name: "Early Bird",   desc: "Complete Morning Walk",         check: () => hasCompletedKey("walk") },
+    { id: "boss_slayer",    icon: "💀",  name: "Boss Slayer",  desc: "Defeat your first boss",        check: () => defeatedBosses.length >= 1 },
+];
+
+function showToast(message) {
+    const container = document.getElementById("toast-container");
+    if (!container) return;
+    const toast = document.createElement("div");
+    toast.className = "toast";
+    toast.textContent = message;
+    container.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+
+function checkAchievements() {
+    let changed = false;
+    ACHIEVEMENTS.forEach((achievement) => {
+        if (unlockedAchievements.includes(achievement.id)) return;
+        if (achievement.check()) {
+            unlockedAchievements.push(achievement.id);
+            changed = true;
+            showToast(`🏆 ${achievement.name} — ${achievement.desc}`);
+        }
+    });
+
+    if (changed) {
+        localStorage.setItem("achievements", JSON.stringify(unlockedAchievements));
+    }
+    renderAchievements();
+}
+
+function renderAchievements() {
+    const grid = document.getElementById("achievements-grid");
+    if (!grid) return;
+    grid.innerHTML = "";
+
+    ACHIEVEMENTS.forEach((achievement) => {
+        const isUnlocked = unlockedAchievements.includes(achievement.id);
+        const card = document.createElement("div");
+        card.className = `achievement-card ${isUnlocked ? "unlocked" : "locked"}`;
+        card.innerHTML = `
+            <div class="achievement-icon">${achievement.icon}</div>
+            <div class="achievement-name">${achievement.name}</div>
+            <div class="achievement-desc">${isUnlocked ? achievement.desc : "???"}</div>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+// ── BOSS BATTLE ───────────────────────────────────────
+
+const BOSSES = [
+    { id: "sloth",     emoji: "🦥", name: "Lord of Laziness",     desc: "Defeat laziness by moving your body", hp: 100, reward: 150,  keys: ["walk", "cal", "excel", "running", "cycling", "steps", "custom"] },
+    { id: "ignorance", emoji: "📖", name: "The Ignorance Dragon", desc: "Slay ignorance with knowledge",       hp: 150, reward: 200,  keys: ["coding", "excel", "custom"] },
+    { id: "weakness",  emoji: "💀", name: "Weakness Demon",       desc: "Destroy weakness through combat",     hp: 200, reward: 300,  keys: ["cal", "taekwondo", "running", "custom"] },
+    { id: "final",     emoji: "🔥", name: "The Final Boss",       desc: "Complete tasks to defeat him",        hp: 500, reward: 1000, keys: null },
+];
+
+function saveBossState() {
+    localStorage.setItem("bossState", JSON.stringify(bossState));
+    localStorage.setItem("defeatedBosses", JSON.stringify(defeatedBosses));
+}
+
+function renderBossPage() {
+    renderBossList();
+    renderActiveBoss();
+}
+
+function renderBossList() {
+    const list = document.getElementById("boss-list");
+    if (!list) return;
+    list.innerHTML = "";
+
+    BOSSES.forEach((boss) => {
+        const isDefeated = defeatedBosses.includes(boss.id);
+        const isActive = Boolean(bossState && bossState.id === boss.id);
+        const div = document.createElement("div");
+        div.className = `boss-option${isActive ? " active-boss" : ""}${isDefeated ? " defeated" : ""}`;
+        div.innerHTML = `
+            <div class="boss-option-emoji">${boss.emoji}</div>
+            <div class="boss-option-info">
+                <div class="boss-option-name">${boss.name}</div>
+                <div class="boss-option-meta">${isDefeated ? "DEFEATED" : boss.desc}</div>
+            </div>
+            <div class="boss-option-xp">+${boss.reward} XP</div>
+        `;
+        if (!isDefeated && !isActive) {
+            div.addEventListener("click", () => startBoss(boss.id));
+        }
+        list.appendChild(div);
+    });
+}
+
+function startBoss(bossId) {
+    const boss = BOSSES.find((b) => b.id === bossId);
+    if (!boss) return;
+
+    if (bossState && bossState.hp > 0) {
+        if (!window.confirm("You have an active boss. Abandon it and start a new one?")) return;
+    }
+
+    bossState = { id: boss.id, hp: boss.hp };
+    saveBossState();
+    renderBossPage();
+    showToast(`⚔️ ${boss.name} appeared!`);
+}
+
+function renderActiveBoss() {
+    const emojiEl = document.getElementById("boss-emoji");
+    const nameEl = document.getElementById("boss-name");
+    const descEl = document.getElementById("boss-desc");
+    const hpText = document.getElementById("boss-hp-text");
+    const hpBar = document.getElementById("boss-hp-bar");
+    const rewardEl = document.getElementById("boss-reward");
+    if (!emojiEl) return;
+
+    if (!bossState) {
+        emojiEl.textContent = "👹";
+        nameEl.textContent = "NO ACTIVE BOSS";
+        descEl.textContent = "Select a boss below to begin";
+        hpText.textContent = "— / —";
+        hpBar.style.width = "0%";
+        rewardEl.textContent = "🏆 REWARD: — XP";
+        return;
+    }
+
+    const boss = BOSSES.find((b) => b.id === bossState.id);
+    if (!boss) return;
+
+    const hpPercent = Math.max(0, Math.min(100, (bossState.hp / boss.hp) * 100));
+    emojiEl.textContent = boss.emoji;
+    nameEl.textContent = boss.name;
+    descEl.textContent = boss.desc;
+    hpText.textContent = `${bossState.hp} / ${boss.hp}`;
+    hpBar.style.width = `${hpPercent}%`;
+    rewardEl.textContent = `🏆 REWARD: ${boss.reward} XP`;
+}
+
+function dealBossDamage(task) {
+    if (!bossState || !task) return;
+    const boss = BOSSES.find((b) => b.id === bossState.id);
+    if (!boss) return;
+
+    const taskKey = task.nameKey || "custom";
+    if (Array.isArray(boss.keys) && !boss.keys.includes(taskKey)) return;
+
+    const damage = task.damage || 10;
+    bossState.hp -= damage;
+    const statusEl = document.getElementById("boss-status");
+
+    if (bossState.hp <= 0) {
+        bossState = null;
+        if (!defeatedBosses.includes(boss.id)) {
+            defeatedBosses.push(boss.id);
+        }
+        saveBossState();
+        awardXP(boss.reward);
+        checkAchievements();
+        showToast(`💀 ${boss.name} DEFEATED! +${boss.reward} XP!`);
+        if (statusEl) statusEl.textContent = "💀 BOSS DEFEATED!";
+    } else {
+        saveBossState();
+        if (statusEl) statusEl.textContent = `⚔️ -${damage} damage dealt!`;
+        setTimeout(() => {
+            if (statusEl) statusEl.textContent = "";
+        }, 2000);
+    }
+
+    renderBossPage();
+}
+
+// ── STATS & XP HISTORY ───────────────────────────────
+
+function saveXPHistory() {
+    const todayKey = new Date().toISOString().split("T")[0];
+    const history = safeParseJSON("xpHistory", {});
+    const todayXP = doneTasks.reduce((sum, taskId) => {
+        const found = tasks.find((t) => t.id === taskId);
+        return sum + (found ? Number(found.xp) || 0 : 0);
+    }, 0);
+    history[todayKey] = todayXP;
+    localStorage.setItem("xpHistory", JSON.stringify(history));
+}
+
+let xpChart = null;
+let currentTab = "week";
+
+document.querySelectorAll(".stats-tab").forEach((btn) => {
+    btn.addEventListener("click", (evt) => {
+        const tab = btn.dataset.tab;
+        if (!tab) return;
+        currentTab = tab;
+        document.querySelectorAll(".stats-tab").forEach((b) => b.classList.remove("active-tab"));
+        evt.currentTarget.classList.add("active-tab");
+        renderChart();
+    });
+});
+
+function renderChart() {
+    const canvas = document.getElementById("xpChart");
+    if (!canvas || typeof Chart === "undefined") return;
+
+    const history = safeParseJSON("xpHistory", {});
+    const labels = [];
+    const data = [];
+    const now = new Date();
+
+    if (currentTab === "week") {
+        for (let i = 6; i >= 0; i--) {
+            const d = new Date(now);
+            d.setDate(d.getDate() - i);
+            const key = d.toISOString().split("T")[0];
+            labels.push(d.toLocaleDateString("en", { weekday: "short" }));
+            data.push(history[key] || 0);
+        }
+    } else if (currentTab === "month") {
+        for (let i = 29; i >= 0; i--) {
+            const d = new Date(now);
+            d.setDate(d.getDate() - i);
+            const key = d.toISOString().split("T")[0];
+            labels.push(`${d.getDate()}/${d.getMonth() + 1}`);
+            data.push(history[key] || 0);
+        }
+    } else if (currentTab === "year") {
+        for (let i = 11; i >= 0; i--) {
+            const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+            const monthKey = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+            labels.push(d.toLocaleDateString("en", { month: "short" }));
+            const monthTotal = Object.entries(history).reduce(
+                (sum, [date, val]) => (date.startsWith(monthKey) ? sum + Number(val || 0) : sum),
+                0
+            );
+            data.push(monthTotal);
+        }
+    }
+
+    if (xpChart) {
+        xpChart.destroy();
+    }
+
+    const ctx = canvas.getContext("2d");
+    xpChart = new Chart(ctx, {
+        type: "bar",
+        data: {
+            labels,
+            datasets: [{
+                label: "XP Earned",
+                data,
+                backgroundColor: data.map((v) => (v > 0 ? "rgba(255, 211, 0, 0.75)" : "rgba(128, 128, 128, 0.12)")),
+                borderColor: data.map((v) => (v > 0 ? "#FFD300" : "rgba(128, 128, 128, 0.25)")),
+                borderWidth: 2,
+                borderRadius: 6,
+            }],
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: {
+                        label: (context) => `${context.parsed.y} XP`,
+                    },
+                },
+            },
+            scales: {
+                x: { ticks: { color: "#888", font: { size: 11 } }, grid: { color: "rgba(128,128,128,0.12)" } },
+                y: { ticks: { color: "#888" }, grid: { color: "rgba(128,128,128,0.12)" }, beginAtZero: true },
+            },
+        },
+    });
+
+    renderStatsSummary(history);
+}
+
+function renderStatsSummary(history) {
+    const summary = document.getElementById("stats-summary");
+    if (!summary) return;
+    const values = Object.values(history).map((v) => Number(v) || 0);
+    const total = values.reduce((a, b) => a + b, 0);
+    const best = values.length ? Math.max(...values) : 0;
+    const daysActive = values.filter((v) => v > 0).length;
+
+    summary.innerHTML = `
+        <div class="stat-box"><div class="stat-box-val">${total}</div><div class="stat-box-lbl">TOTAL XP</div></div>
+        <div class="stat-box"><div class="stat-box-val">${best}</div><div class="stat-box-lbl">BEST DAY</div></div>
+        <div class="stat-box"><div class="stat-box-val">${daysActive}</div><div class="stat-box-lbl">DAYS ACTIVE</div></div>
+        <div class="stat-box"><div class="stat-box-val">${level}</div><div class="stat-box-lbl">CURRENT LVL</div></div>
+    `;
+}
+
+// ── PROFILE ───────────────────────────────────────────
+
+function renderProfile() {
+    const container = document.getElementById("profile-container");
+    if (!container) return;
+
+    const history = safeParseJSON("xpHistory", {});
+    const values = Object.values(history).map((v) => Number(v) || 0);
+    const totalXP = values.reduce((a, b) => a + b, 0);
+    const daysActive = values.filter((v) => v > 0).length;
+    const bossesDefeated = defeatedBosses.length;
+    const achievementsUnlocked = unlockedAchievements.length;
+    const heroTitle = getHeroTitle(level);
+
+    const recentBadges = unlockedAchievements.slice(-3).map((id) => {
+        const a = ACHIEVEMENTS.find((item) => item.id === id);
+        return a ? `<div class="profile-badge">${a.icon} ${a.name}</div>` : "";
+    }).join("");
+
+    container.innerHTML = `
+        <div class="profile-hero-card">
+            <div class="profile-avatar">⚔️</div>
+            <div class="profile-name">SOUMIK</div>
+            <div class="profile-title">${heroTitle}</div>
+            <div class="profile-level-badge">LEVEL ${level}</div>
+            <div class="profile-xp-bar-wrap">
+                <div class="profile-xp-bar-inner" style="width:${Math.min(Math.max(xp, 0), 100)}%"></div>
+            </div>
+            <div class="profile-xp-label">${xp} / 100 XP to next level</div>
+        </div>
+        <div class="profile-stats-grid">
+            <div class="profile-stat"><div class="profile-stat-val">${totalXP}</div><div class="profile-stat-lbl">TOTAL XP</div></div>
+            <div class="profile-stat"><div class="profile-stat-val">${daysActive}</div><div class="profile-stat-lbl">DAYS ACTIVE</div></div>
+            <div class="profile-stat"><div class="profile-stat-val">${bossesDefeated}</div><div class="profile-stat-lbl">BOSSES SLAIN</div></div>
+            <div class="profile-stat"><div class="profile-stat-val">${achievementsUnlocked}</div><div class="profile-stat-lbl">ACHIEVEMENTS</div></div>
+        </div>
+        <div class="profile-recent">
+            <div class="profile-recent-title">— RECENT ACHIEVEMENTS —</div>
+            <div class="profile-badge-row">
+                ${recentBadges || '<div class="profile-empty">No achievements yet. Get grinding! 💪</div>'}
+            </div>
+        </div>
+    `;
+}
+
+// ── XP SHOP ───────────────────────────────────────────
+
+const SHOP_ITEMS = [
+    { id: "gaming",     icon: "🎮", name: "1 Hour Gaming", cost: 50 },
+    { id: "cheatmeal",  icon: "🍕", name: "Cheat Meal",    cost: 75 },
+    { id: "netflix",    icon: "📺", name: "Netflix Binge", cost: 60 },
+    { id: "sleep",      icon: "😴", name: "Sleep In Late", cost: 40 },
+    { id: "buy",        icon: "🛍️", name: "Buy Something", cost: 200 },
+    { id: "phonebreak", icon: "📵", name: "Phone Break",   cost: 30 },
+];
+
+function saveShopState() {
+    localStorage.setItem("spendableXP", String(spendableXP));
+    localStorage.setItem("purchaseHistory", JSON.stringify(purchaseHistory));
+}
+
+function buyItem(itemId) {
+    const item = SHOP_ITEMS.find((i) => i.id === itemId);
+    if (!item) return;
+    if (spendableXP < item.cost) {
+        showToast(`❌ Not enough XP! Need ${item.cost} XP`);
+        return;
+    }
+    if (!window.confirm(`Spend ${item.cost} XP on ${item.name}?`)) return;
+
+    spendableXP -= item.cost;
+    purchaseHistory.push({ id: itemId, name: item.name, cost: item.cost, date: new Date().toLocaleDateString() });
+    saveShopState();
+    showToast(`✅ Enjoyed: ${item.name} 🎉`);
+    renderShop();
+}
+
+function renderShop() {
+    const grid = document.getElementById("shop-grid");
+    if (!grid) return;
+    const shopCount = document.getElementById("shop-xp-count");
+    if (shopCount) shopCount.textContent = spendableXP;
+
+    grid.innerHTML = "";
+    SHOP_ITEMS.forEach((item) => {
+        const canAfford = spendableXP >= item.cost;
+        const timesBought = purchaseHistory.filter((p) => p.id === item.id).length;
+        const card = document.createElement("div");
+        card.className = `shop-card${!canAfford ? " cant-afford" : ""}`;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "shop-btn";
+        btn.disabled = !canAfford;
+        btn.textContent = canAfford ? "BUY" : `NEED ${item.cost} XP`;
+        btn.addEventListener("click", () => buyItem(item.id));
+
+        card.innerHTML = `
+            <div class="shop-icon">${item.icon}</div>
+            <div class="shop-name">${item.name}</div>
+            <div class="shop-cost">💰 ${item.cost} XP</div>
+            ${timesBought > 0 ? `<div class="shop-purchased">BOUGHT ${timesBought}x</div>` : ""}
+        `;
+        card.appendChild(btn);
+        grid.appendChild(card);
+    });
+}
+
+// ── SIDEBAR & NAVIGATION ──────────────────────────────
+
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+const menuBtn = document.getElementById("menuBtn");
+const closeBtn = document.getElementById("closeSidebar");
+
+function openSidebar() {
+    if (sidebar) sidebar.classList.add("open");
+    if (overlay) overlay.classList.add("open");
+}
+
+function closeSidebar() {
+    if (sidebar) sidebar.classList.remove("open");
+    if (overlay) overlay.classList.remove("open");
+}
+
+if (menuBtn) menuBtn.addEventListener("click", openSidebar);
+if (closeBtn) closeBtn.addEventListener("click", closeSidebar);
+if (overlay) overlay.addEventListener("click", closeSidebar);
+
+function showLevelUp(newLevel) {
+    const popup = document.getElementById("levelUpPopup");
+    const text = document.getElementById("levelUpText");
+    if (!popup || !text) return;
+    text.textContent = `You reached Level ${newLevel}`;
+    popup.classList.remove("show");
+    requestAnimationFrame(() => {
+        popup.classList.add("show");
+    });
+    setTimeout(() => popup.classList.remove("show"), 2800);
+}
+
+function navigateTo(pageId) {
+    document.querySelectorAll(".page").forEach((page) => {
+        page.style.display = "none";
+    });
+
+    const target = document.getElementById(`page-${pageId}`);
+    if (target) target.style.display = "block";
+
+    if (pageId === "boss") renderBossPage();
+    if (pageId === "stats") renderChart();
+    if (pageId === "profile") renderProfile();
+    if (pageId === "shop") renderShop();
+
+    document.querySelectorAll(".nav-link").forEach((link) => {
+        link.classList.toggle("active", link.dataset.page === pageId);
+    });
+
+    closeSidebar();
+}
+
+document.querySelectorAll(".nav-link").forEach((link) => {
+    link.addEventListener("click", () => {
+        const page = link.dataset.page;
+        if (page === "logout") {
+            if (window.confirm("Log out and reset progress?")) {
+                localStorage.clear();
+                location.reload();
+            }
+            return;
+        }
+        navigateTo(page);
+    });
+});
+
+// ── THEME ─────────────────────────────────────────────
+
+function applyTheme(theme) {
+    if (theme === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+    } else {
+        document.documentElement.removeAttribute("data-theme");
+    }
+}
+
+function toggleTheme() {
+    const isLight = document.documentElement.getAttribute("data-theme") === "light";
+    const nextTheme = isLight ? "dark" : "light";
+    applyTheme(nextTheme);
+    localStorage.setItem("theme", nextTheme);
+}
+
+const themeBtn = document.getElementById("themeToggleBtn");
+if (themeBtn) themeBtn.addEventListener("click", toggleTheme);
+
+const savedTheme = localStorage.getItem("theme");
+if (savedTheme === "light") {
+    applyTheme("light");
+}
+
+// ── INIT ──────────────────────────────────────────────
+
+renderTasks();
+updateUI();
+navigateTo("dashboard");
